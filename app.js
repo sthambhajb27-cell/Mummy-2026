@@ -88,8 +88,7 @@ document.querySelectorAll('.bigwin').forEach(g => {
   g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
 });
 
-const hr = new Date().getHours();
-say(`Good ${hr < 12 ? 'morning' : hr < 17 ? 'afternoon' : 'evening'}, ${C.guest}`, C.welcome);
+say(C.greeting, C.welcome);
 $('reg').innerHTML = C.card.map(([a, b], i) => `<div><dt>${esc(a)}</dt><dd style="transition-delay:${.8 + i * .9}s">${text(b)}</dd></div>`).join('');
 $('desk').style.setProperty('--kd', .8 + C.card.length * .9 + 's');
 $('checkin').onclick = async () => {
@@ -270,7 +269,7 @@ async function unlock() {
   const bytes = Uint8Array.from(atob(key.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
   const k = await crypto.subtle.importKey('raw', bytes, 'AES-GCM', false, ['decrypt']);
   const open = async name => {
-    const r = await fetch('locked/' + name); if (!r.ok) throw new Error(name);
+    const r = await fetch('locked/' + name, { cache: 'no-cache' }); if (!r.ok) throw new Error(name);
     const b = await r.arrayBuffer();
     return crypto.subtle.decrypt({ name: 'AES-GCM', iv: b.slice(0, 12) }, k, b.slice(12));
   };

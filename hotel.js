@@ -67,7 +67,7 @@ function drawHotel() {
       <rect class="hit" x="${r.x - 34}" y="${r.y - 46}" width="68" height="92" fill="transparent"/></g>`;
   }).join('');
 
-  const palm = (x, y, s, f) => `<g transform="translate(${x} ${y}) scale(${s * f} ${s})" stroke="#0f3134" fill="none" stroke-linecap="round">
+  const palm = (x, y, s, f) => `<g transform="translate(${x} ${y}) scale(${s * f} ${s})" stroke="#1f5247" fill="none" stroke-linecap="round">
     <path d="M0 0C3-30 2-60 9-92" stroke-width="4"/>
     ${[[-34, 6], [-38, -12], [-24, -28], [2, -34], [28, -26], [38, -8], [32, 10]].map(([a, b]) => `<path d="M9-92q${a * .5} ${b - 14} ${a} ${b}" stroke-width="3.4"/><path d="M9-92q${a * .55} ${b - 8} ${a * .92} ${b + 6}" stroke-width="2"/>`).join('')}</g>`;
 
@@ -91,23 +91,26 @@ function drawHotel() {
     <path d="${arch(200, 552, 62, 102)}" fill="#efe0cf"/><path d="${arch(200, 555, 50, 94)}" fill="#75646a"/><path d="${arch(200, 558, 40, 88)}" fill="url(#warm)"/>
     <path d="M200 516v86M187 530v72M213 530v72" stroke="#7b5a50" stroke-width="1"/>`;
 
-  const bush = x => `<g fill="#123a35">${[[-30, 11], [-17, 16], [-3, 12], [10, 18], [24, 13]].map(([d, r]) => `<ellipse cx="${x + d}" cy="${603 - r * .35}" rx="${r}" ry="${r * .72}"/>`).join('')}</g><g stroke="#2f6b57" stroke-width="1.6" stroke-linecap="round" fill="none">${[-26, -14, -2, 9, 20].map((d, i) => `<path d="M${x + d} 601q${i % 2 ? 4 : -4}-8 ${i % 2 ? 9 : -9}-12M${x + d} 601q0-9 ${i % 2 ? -2 : 2}-15"/>`).join('')}</g>`;
+  const bush = x => `<g fill="#2c6650">${[[-30, 11], [-17, 16], [-3, 12], [10, 18], [24, 13]].map(([d, r]) => `<ellipse cx="${x + d}" cy="${603 - r * .35}" rx="${r}" ry="${r * .72}"/>`).join('')}</g><g stroke="#67a77d" stroke-width="1.6" stroke-linecap="round" fill="none">${[-26, -14, -2, 9, 20].map((d, i) => `<path d="M${x + d} 601q${i % 2 ? 4 : -4}-8 ${i % 2 ? 9 : -9}-12M${x + d} 601q0-9 ${i % 2 ? -2 : 2}-15"/>`).join('')}</g>`;
   const lights = Array.from({ length: 9 }, (_, k) => { const x = 40 + k * 40; return `<circle cx="${x}" cy="603" r="7" fill="url(#glow)"/><circle cx="${x}" cy="603" r="1.4" fill="#fff0c4"/>`; }).join('');
 
-  document.getElementById('camera').innerHTML = `<svg id="facade" viewBox="0 -36 400 736" preserveAspectRatio="xMidYMax meet" role="img" aria-label="A palace hotel at dusk">
+  document.getElementById('camera').innerHTML = `<svg id="facade" viewBox="0 -36 400 736" preserveAspectRatio="xMidYMax meet" role="img" aria-label="A palace hotel in the morning">
   <defs>
-    <linearGradient id="stone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9a69d"/><stop offset="1" stop-color="#7b6b75"/></linearGradient>
-    <linearGradient id="stone2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cbb8ab"/><stop offset="1" stop-color="#88767d"/></linearGradient>
-    <linearGradient id="domeg" x1="0" y1="0" x2="1" y2=".3"><stop offset="0" stop-color="#8e3b3b"/><stop offset=".38" stop-color="#d9745a"/><stop offset="1" stop-color="#6a2b38"/></linearGradient><linearGradient id="tile" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c25f4c"/><stop offset="1" stop-color="#8e3b3b"/></linearGradient><linearGradient id="round"><stop offset="0" stop-color="#8b7a80"/><stop offset=".4" stop-color="#d3c0b2"/><stop offset="1" stop-color="#6f606b"/></linearGradient>
+    <linearGradient id="stone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d3c2b2"/><stop offset="1" stop-color="#a8978f"/></linearGradient>
+    <linearGradient id="stone2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e0d0be"/><stop offset="1" stop-color="#b5a298"/></linearGradient>
+    <linearGradient id="domeg" x1="0" y1="0" x2="1" y2=".3"><stop offset="0" stop-color="#8e3b3b"/><stop offset=".38" stop-color="#d9745a"/><stop offset="1" stop-color="#6a2b38"/></linearGradient><linearGradient id="tile" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c25f4c"/><stop offset="1" stop-color="#8e3b3b"/></linearGradient><linearGradient id="round"><stop offset="0" stop-color="#a8979a"/><stop offset=".4" stop-color="#eadccb"/><stop offset="1" stop-color="#94838a"/></linearGradient>
     <linearGradient id="warm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9b0"/><stop offset="1" stop-color="#f3a95a"/></linearGradient>
     <radialGradient id="glow"><stop offset="0" stop-color="#ffdf9a" stop-opacity=".85"/><stop offset=".5" stop-color="#ffc877" stop-opacity=".28"/><stop offset="1" stop-color="#ffc877" stop-opacity="0"/></radialGradient>
-    <linearGradient id="pool" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a4d51" stop-opacity=".55"/><stop offset="1" stop-color="#0c2f33"/></linearGradient>
+    <linearGradient id="pool" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#58a0a0" stop-opacity=".45"/><stop offset="1" stop-color="#1d5661"/></linearGradient>
+    <radialGradient id="sunglow"><stop offset="0" stop-color="#fff4cc"/><stop offset=".45" stop-color="#ffe3a0" stop-opacity=".6"/><stop offset="1" stop-color="#ffe3a0" stop-opacity="0"/></radialGradient>
   </defs>
-  <rect x="-1600" y="602" width="3600" height="900" fill="#1a4d51"/>
+  <circle cx="200" cy="196" r="150" fill="url(#sunglow)"><animate attributeName="r" from="110" to="175" dur="5s" fill="freeze"/></circle>
+  <circle cx="200" cy="214" r="62" fill="#fff3cf"/>
+  <rect x="-1600" y="602" width="3600" height="900" fill="#3f8a92"/>
   <g transform="translate(0 1206) scale(1 -1)" opacity=".5">${building.replace(/ data-i="\d+"/g, '')}</g>
   <rect x="-1600" y="602" width="3600" height="900" fill="url(#pool)"/>
   <g stroke="#ffd9a0" stroke-opacity=".28" stroke-width="1" stroke-linecap="round">${Array.from({ length: 16 }, (_, k) => `<path d="M${150 + (k * 37) % 90 - (k % 3) * 30} ${612 + k * 6}h${18 + (k * 13) % 34}"/>`).join('')}</g>
-  <path d="M-1600 602V572Q-900 548-420 574T20 580V602zM380 602V580Q640 556 1000 572T2000 566V602z" fill="#133c40"/>
+  <path d="M-1600 602V572Q-900 548-420 574T20 580V602zM380 602V580Q640 556 1000 572T2000 566V602z" fill="#5d8f86"/>
   ${building}${big}
   <rect x="-1600" y="600" width="3600" height="4" fill="#e3d0be"/>
   ${bush(64)}${bush(336)}${bush(-30)}${bush(430)}
