@@ -142,3 +142,17 @@ button:focus-visible,.bigwin:focus-visible .hit{outline:3px solid #fff;outline-o
 .leaf i{display:grid;place-items:end center;padding:0 8% 9%}.leaf i:first-child{padding:0}.leaf svg{width:min(62%,110px);opacity:.9}
 .jaali{position:absolute;inset:0;opacity:0;transition:opacity 3s;background:radial-gradient(80% 60% at 50% 45%,#f0a94c,#a34a2d 60%,#4b1f36);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72'%3E%3Cpath d='M36 4l8 20 20-8-8 20 8 20-20-8-8 20-8-20-20 8 8-20-8-20 20 8zM0 28l8 8-8 8zM72 28l-8 8 8 8zM28 0l8 8 8-8zM28 72l8-8 8 8z' fill='%23000'/%3E%3C/svg%3E") center/72px;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72'%3E%3Cpath d='M36 4l8 20 20-8-8 20 8 20-20-8-8 20-8-20-20 8 8-20-8-20 20 8zM0 28l8 8-8 8zM72 28l-8 8 8 8zM28 0l8 8 8-8zM28 72l8-8 8 8z' fill='%23000'/%3E%3C/svg%3E") center/72px}
 #lamps.all .jaali{opacity:.34}
+
+/* leaving early, and seeing everything at once */
+.room .foot{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;flex:none;position:relative;z-index:12}
+.room .btn{padding:0 24px;font-size:19px;white-space:nowrap}
+.more{white-space:nowrap}.more[hidden]{display:none}
+.sheet{display:none;flex:1 1 0;width:min(100%,460px);margin-top:16px;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+#album.all .sheet{display:block}#album.all .pile,#album.all .say{display:none}
+.sheet figure{margin:0 0 22px;padding:10px 10px 16px;background:#fdf8ee;color:var(--ink);box-shadow:0 8px 20px #2a0f0c88}
+.sheet img{display:block;width:100%;aspect-ratio:1/.92;object-fit:cover;object-position:50% 62%}
+.sheet figcaption{padding:12px 6px 0;line-height:1.4}.sheet p{padding:4px 10px 18px;font-size:21px;line-height:1.4}
+#breakfast.all .service{width:min(66vw,320px,36vh)}#breakfast.all .say{gap:10px;font-size:19px}
+#skip{position:absolute;left:10px;top:calc(var(--st) + 4px);text-shadow:0 1px 8px #000}
+@media (max-width:350px){.room .btn{padding:0 16px;font-size:17px}.more{padding:0 8px;font-size:16px}}
+@media (max-height:620px){#breakfast.all .service{width:28vh}#breakfast.all .say{font-size:17px;gap:5px;margin-top:4px}}
