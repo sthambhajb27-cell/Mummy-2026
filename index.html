@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Your suite at the Taj is ready, Mumma</title>
+<meta name="claude:search" content="An illustrated birthday page: a palace hotel at dusk with one guest. The visitor checks in, opens lit windows to enter rooms of photographs and letters, then unlocks a suite that plays a short photo film. Works best on a phone.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#17464a">
+<meta name="format-detection" content="telephone=no,date=no">
+<meta name="description" content="Kept for one very special guest. With love, Sthambu.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Your suite at the Taj is ready, Mumma">
+<meta property="og:description" content="Kept for one very special guest. With love, Sthambu.">
+<meta property="og:image" content="https://sthambhajb27-cell.github.io/Mummy-2026/preview.jpg">
+<link rel="icon" href="data:,">
+<link rel="preload" href="fonts/marcellus.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<main id="stage">
+  <section id="hotel" class="scene on" aria-label="The hotel">
+    <div class="sky"></div>
+    <div id="camera"></div>
+    <div class="sign">
+      <h1 id="greet"></h1>
+      <p id="say"></p>
+    </div>
+    <div class="foot"><button id="checkin" class="btn">Check in</button></div>
+  </section>
+
+  <section id="desk" class="scene" aria-label="Check-in card">
+    <div class="regcard">
+      <h2>Our only guest</h2>
+      <dl id="reg"></dl>
+      <button id="takekey" class="keybtn" aria-label="Take your key">
+        <svg viewBox="0 0 230 92" aria-hidden="true"><use href="#key"/></svg>
+        <span>Take your key</span>
+      </button>
+    </div>
+  </section>
+
+  <section id="album" class="scene room" aria-label="The album room"></section>
+  <section id="breakfast" class="scene room" aria-label="The breakfast room"></section>
+  <section id="lamps" class="scene room" aria-label="The room of small things"></section>
+  <section id="study" class="scene room" aria-label="The study"></section>
+
+  <section id="suite" class="scene" aria-label="The Mumma suite">
+    <div class="beyond"></div>
+    <div class="leaf l"><i></i><i><svg viewBox="0 0 60 110"><use href="#fish"/></svg></i></div>
+    <div class="leaf r"><i></i><i><svg viewBox="0 0 60 110" style="transform:scaleX(-1)"><use href="#fish"/></svg></i></div>
+    <div class="plate"><span>The Mumma suite</span></div>
+    <button id="unlock" aria-label="Turn the key">
+      <svg viewBox="0 0 230 92" aria-hidden="true"><use href="#key"/></svg>
+      <span>Turn the key</span>
+    </button>
+  </section>
+
+  <section id="film" class="scene" aria-label="The film">
+    <div id="frames"></div>
+    <p id="line" aria-live="polite"></p>
+    <div id="bar"><i></i></div>
+  </section>
+
+  <section id="end" class="scene" aria-label="At the door">
+    <div class="knock"><p id="k1"></p><p id="k2"></p>
+      <button id="again" class="quiet">Watch the film again</button>
+      <button id="back" class="quiet">Walk through the hotel again</button>
+    </div>
+  </section>
+</main>
+
+<button id="mute" aria-pressed="false" aria-label="Turn the music off" hidden><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/><path class="slash" d="M4 3l17 18"/></svg></button>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="brass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f3dca4"/><stop offset=".45" stop-color="#c79a4b"/>
+      <stop offset=".55" stop-color="#a97c33"/><stop offset="1" stop-color="#e2c07a"/>
+    </linearGradient>
+    <symbol id="fish" viewBox="0 0 60 110"><g fill="none" stroke="#e2c07a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M34 8C54 22 56 52 36 76C16 60 14 28 34 8Z"/><path d="M36 76C28 84 18 88 12 100C24 102 32 98 36 88C40 98 48 102 58 98C52 88 44 84 36 76Z"/>
+      <circle cx="35" cy="22" r="2.4"/><path d="M24 32q11 8 23 0M21 43q14 9 28 0M23 54q12 8 24 0M28 64q8 5 15 0"/><path d="M18 40Q8 44 6 54Q14 54 20 50"/></g></symbol>
+    <symbol id="key" viewBox="0 0 230 92">
+      <path d="M52 46c14-20 28-24 44-16" fill="none" stroke="#7d2338" stroke-width="3"/>
+      <path d="M8 24h50l10 10v24l-10 10H8z" fill="#8c2a42"/>
+      <path d="M12 28h44l8 8v20l-8 8H12z" fill="none" stroke="#e2c07a" stroke-width="1"/>
+      <text x="35" y="51" text-anchor="middle" font-family="Marcellus,serif" font-size="12.5" fill="#f6e3b8">Mumma</text>
+      <g fill="url(#brass)">
+        <path fill-rule="evenodd" d="M112 24a22 22 0 1 0 0 44 22 22 0 0 0 0-44zm0 9a13 13 0 1 1 0 26 13 13 0 0 1 0-26z"/>
+        <path fill-rule="evenodd" d="M112 12a6 6 0 1 1 0 12 6 6 0 0 1 0-12zM112 68a6 6 0 1 1 0 12 6 6 0 0 1 0-12z"/>
+        <rect x="133" y="41" width="86" height="10" rx="3"/><rect x="138" y="37" width="6" height="18" rx="2"/>
+        <path d="M194 50h8v16h-8zM206 50h10v21h-10v-6h4v-5h-4z"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
+<audio id="music" src="music.mp3" loop preload="auto"></audio>
+<audio id="knocksound" src="knock.mp3" preload="auto"></audio>
+<script src="hotel.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
