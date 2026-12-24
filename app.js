@@ -28,6 +28,35 @@ $('mute').onclick = () => {
 };
 document.addEventListener('visibilitychange', () => { if (!started) return; document.hidden ? music.pause() : music.play().catch(() => {}); });
 
+// ---- keeping every face in the picture, whatever the screen size
+const ZOOM = 1.07;
+const clamp = (v, a, b) => Math.min(Math.max(v, a), b);
+// A small framed photo: choose the crop that keeps the faces in the middle
+function focus(im, keep) {
+  const fit = () => {
+    const W = im.clientWidth, H = im.clientHeight; if (!W || !H || !im.naturalWidth) return;
+    const s = Math.max(W / im.naturalWidth, H / im.naturalHeight), w = im.naturalWidth * s, h = im.naturalHeight * s;
+    const at = (box, size, mid) => size - box < 1 ? 50 : clamp((mid * size - box / 2) / (size - box), 0, 1) * 100;
+    im.style.objectPosition = `${at(W, w, (keep[0] + keep[2]) / 2)}% ${at(H, h, (keep[1] + keep[3]) / 2)}%`;
+  };
+  im.complete ? fit() : im.onload = fit;
+  new ResizeObserver(fit).observe(im);
+}
+// A film photo: fill the screen only as far as the faces, and the slow zoom, allow
+function place(im, keep) {
+  const W = innerWidth, H = innerHeight, iw = im.naturalWidth, ih = im.naturalHeight; if (!iw) return;
+  const contain = Math.min(W / iw, H / ih), cover = Math.max(W / iw, H / ih), wide = W / H > iw / ih;
+  const kw = (keep[2] - keep[0]) * iw, kh = (keep[3] - keep[1]) * ih;
+  const s = wide ? contain : Math.max(contain, Math.min(cover, contain * 1.5, W * .96 / (kw * ZOOM)));
+  const w = iw * s, h = ih * s;
+  const x = w <= W ? (W - w) / 2 : clamp(W / 2 - (keep[0] + keep[2]) / 2 * w, W - w, 0);
+  const y = h <= H ? (H - h) * .4 : clamp(H * .4 - (keep[1] + keep[3]) / 2 * h, H - h, 0);
+  // zoom about a point that leaves the faces inside the screen at full zoom
+  const about = (a, b, size) => clamp((a + b) / 2, (b * ZOOM - size) / (ZOOM - 1), a * ZOOM / (ZOOM - 1));
+  const ox = about(x + keep[0] * w, x + keep[2] * w, W), oy = about(y + keep[1] * h, y + keep[3] * h, H);
+  Object.assign(im.style, { width: w + 'px', height: h + 'px', left: x + 'px', top: y + 'px', transformOrigin: `${ox - x}px ${oy - y}px` });
+}
+
 // ---- moving between scenes
 let now = 'hotel';
 function go(id) {
@@ -119,11 +148,12 @@ async function swapSay(el, s) {
 }
 
 $('album').innerHTML = head(C.album) + '<div class="pile"></div><p class="say"></p><div class="sheet" tabindex="0"></div>' + leave;
-$('breakfast').innerHTML = head(C.breakfast) + `<div class="service"><div class="platter"></div><svg class="food" viewBox="0 0 300 300" aria-hidden="true">${croissant}</svg><img alt="" src="${C.breakfast.photo}" style="object-position:${C.breakfast.at}"><div class="steam"></div>
+$('breakfast').innerHTML = head(C.breakfast) + `<div class="service"><div class="platter"></div><svg class="food" viewBox="0 0 300 300" aria-hidden="true">${croissant}</svg><img alt="" src="${C.breakfast.photo}"><div class="steam"></div>
   <button class="cloche" aria-label="Lift the cover"><svg viewBox="0 0 400 330"><defs><linearGradient id="silver" x2="1" y2=".25"><stop stop-color="#8d8790"/><stop offset=".25" stop-color="#fbf8f2"/><stop offset=".42" stop-color="#b9b2b6"/><stop offset=".7" stop-color="#ece6e2"/><stop offset="1" stop-color="#77707a"/></linearGradient></defs>
   <circle cx="200" cy="34" r="17" fill="url(#silver)"/><rect x="193" y="48" width="14" height="16" fill="#a49ca2"/><path d="M22 296C22 150 96 60 200 60s178 90 178 236z" fill="url(#silver)"/><path d="M70 270C76 170 116 108 166 88" stroke="#fff" stroke-width="9" stroke-linecap="round" fill="none" opacity=".75"/><rect x="6" y="292" width="388" height="20" rx="10" fill="url(#silver)"/></svg></button></div><p class="say">Touch the cover to lift it.</p>` + leave;
 $('lamps').innerHTML = `<div class="jaali"></div><div class="beam"></div>` + head(C.lamps) + `<ul class="things">${C.lamps.things.map(t => `<li>${text(t)}</li>`).join('')}</ul><p class="say"></p>` + leave;
 $('study').innerHTML = head(C.study) + `<div class="letter" tabindex="0">${C.study.letter.map(p => `<p>${text(p)}</p>`).join('')}<p class="sig">${esc(C.signature)}</p></div>` + foot(false);
+focus($('breakfast').querySelector('.service img'), C.breakfast.keep);
 document.querySelectorAll('.leave').forEach(b => b.onclick = backToHotel);
 document.querySelectorAll('.more').forEach(b => b.onclick = () => { visit++; b.hidden = true; showAll[b.closest('.room').id](); });
 
@@ -131,7 +161,8 @@ const enter = {
   album() {
     const pile = $('album').querySelector('.pile'), line = $('album').querySelector('.say'), P = C.album.prints;
     let i = 0;
-    pile.innerHTML = P.map((p, k) => `<button class="print" style="z-index:${9 - k};transform:rotate(${[-2.5, 3, -4, 2][k % 4]}deg) translate(${k * 2}px,${k * 3}px)" aria-label="Next photograph"><img alt="" src="${p.photo}" style="object-position:${p.at}"></button>`).join('');
+    pile.innerHTML = P.map((p, k) => `<button class="print" style="z-index:${9 - k};transform:rotate(${[-2.5, 3, -4, 2][k % 4]}deg) translate(${k * 2}px,${k * 3}px)" aria-label="Next photograph"><img alt="" src="${p.photo}"></button>`).join('');
+    pile.querySelectorAll('img').forEach((im, k) => focus(im, P[k].keep));
     line.innerHTML = text(P[0].caption);
     const intro = $('album').querySelector('.intro'); intro.textContent = C.album.intro;
     const v = visit;
@@ -188,6 +219,7 @@ const showAll = {
   album() {
     const s = $('album').querySelector('.sheet'); $('album').querySelector('.intro').textContent = C.album.intro;
     s.innerHTML = C.album.prints.map(p => `<figure><img alt="" src="${p.photo}"><figcaption>${text(p.caption)}</figcaption></figure>`).join('') + `<p>${text(C.album.close)}</p>`;
+    s.querySelectorAll('img').forEach((im, k) => focus(im, C.album.prints[k].keep));
     $('album').classList.add('all'); s.scrollTop = 0;
   },
   breakfast() {
@@ -208,21 +240,16 @@ function preload() {
   $('frames').innerHTML = '';
   frames = C.film.map(f => {
     const d = document.createElement('div'); d.className = 'frame';
-    if (f.video) {
-      const v = document.createElement('video'); v.className = 'main';
-      v.muted = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.setAttribute('muted', ''); v.loop = true; v.preload = 'auto'; v.src = f.video;
-      v.onloadedmetadata = () => d.classList.toggle('wide', v.videoWidth > v.videoHeight); d.append(v);
-    } else {
-      const im = new Image(); im.className = 'main'; im.alt = ''; im.src = f.photo; im.style.objectPosition = f.at;
-      im.onload = () => { if (im.naturalWidth > im.naturalHeight * .9) { d.classList.add('wide'); const b = new Image(); b.className = 'back'; b.alt = ''; b.src = f.photo; d.prepend(b); } };
-      d.append(im);
-    }
+    const back = new Image(), im = new Image();
+    back.className = 'back'; im.className = 'main'; back.alt = im.alt = ''; back.src = im.src = f.photo;
+    im.onload = () => place(im, f.keep); im.place = im.onload;
+    d.append(back, im);
     $('frames').append(d); return d;
   });
 }
+addEventListener('resize', () => frames.forEach(d => d.querySelector('.main').place()));
 $('unlock').onclick = async () => {
   if ($('suite').classList.contains('turn')) return;
-  frames.forEach(d => { const v = d.querySelector('video'); if (v) v.play().then(() => v.pause()).catch(() => {}); });
   $('suite').classList.add('turn'); await wait(1300);
   $('suite').classList.add('opened'); await wait(2300);
   playFilm();
@@ -247,15 +274,13 @@ skip = false; hop = false;
     hop = false;
     $('bar').firstChild.animate([{ transform: `scaleX(${i / frames.length})` }, { transform: `scaleX(${(i + 1) / frames.length})` }], { duration: EACH + (C.film[i].then ? THEN : 0), fill: 'forwards' });
     const d = frames[i], m = d.querySelector('.main'); d.style.zIndex = i + 1;
-    if (m.play) { m.currentTime = 0; m.play().catch(() => {}); }
-    else if (!still) { const s = d.classList.contains('wide') ? 1.05 : 1.14; m.animate(i % 2 ? [{ transform: `scale(${s})` }, { transform: 'scale(1)' }] : [{ transform: 'scale(1)' }, { transform: `scale(${s})` }], { duration: EACH + 2500 + (C.film[i].then ? THEN : 0), fill: 'both', easing: 'linear' }); }
+    m.place();
+    if (!still) { const steps = [{ transform: 'scale(1)' }, { transform: `scale(${ZOOM})` }]; m.animate(i % 2 ? steps.reverse() : steps, { duration: EACH + 2500 + (C.film[i].then ? THEN : 0), fill: 'both', easing: 'linear' }); }
     d.offsetWidth; d.classList.add('on');
     await hold(1100);
     await showLine(C.film[i].line, EACH - 1500);
     if (C.film[i].then) await showLine(C.film[i].then, THEN - 400);
-    if (i > 0) { const v = frames[i - 1].querySelector('video'); if (v) v.pause(); }
   }
-  frames.forEach(d => { const v = d.querySelector('video'); if (v) v.pause(); });
   finale();
 }
 async function finale() {
@@ -263,7 +288,7 @@ async function finale() {
   // every window lit, and her photographs in the big ones
   ['suite', ...ORDER].forEach(id => {
     const r = ROOMS[id], g = $('w-' + id).querySelector('.pic');
-    g.innerHTML = `<image href="${C.windows[id].photo}" x="${r.x - r.w / 2}" y="${r.y - r.h / 2}" width="${r.w}" height="${r.h}" preserveAspectRatio="xMidYMin slice"/>`;
+    g.innerHTML = `<image href="${C.windows[id].photo}" x="${r.x - r.w / 2}" y="${r.y - r.h / 2}" width="${r.w}" height="${r.h}" preserveAspectRatio="${id === 'suite' ? 'xMin' : 'xMid'}YMin slice"/>`;
     g.classList.remove('on');
   });
   camera.getAnimations().forEach(a => a.cancel()); wash.getAnimations().forEach(a => a.cancel());
